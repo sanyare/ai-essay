@@ -14,13 +14,13 @@ It follows that idea through the evidence on AI coding, then through five niches
 - AI-native finance
 - crypto × AI
 
-It ends with what would prove the thesis wrong and four predictions for the end of 2027.
+It then turns the thesis into five rules for builders, and ends with what would prove it wrong and four predictions for the end of 2027.
 
 ## Files
 
 | File | What it is |
 |---|---|
-| [`paper.pdf`](paper.pdf) | The essay (10 pages) |
+| [`paper.pdf`](paper.pdf) | The essay (13 pages: about 10 of essay plus references) |
 | [`paper.tex`](paper.tex), [`refs.bib`](refs.bib) | LaTeX source and BibTeX references |
 | [`research/sources.md`](research/sources.md) | Every source used, with URL, date, what it says and a reliability note |
 
