@@ -1,0 +1,175 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[round,authoryear]{natbib}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\definecolor{ink}{HTML}{1F2A44}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.25}
+
+\title{\textbf{The Verification Economy}\\[0.3em]
+\large Where value goes when generating work becomes free}
+\author{Sanya Reddy\\
+\small\href{https://github.com/sanyare}{github.com/sanyare}}
+\date{30 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+The price of machine-generated work is falling by roughly an order of magnitude a year, and the length of task an AI agent can finish is doubling every four to seven months. Most commentary treats this as a story about generation: more code, more emails, more forecasts, more agents. I argue the opposite. When generation is nearly free, the scarce input becomes \emph{verification}: knowing that the work is correct, knowing who or what produced it, and knowing who is accountable when it is wrong. I trace this through the evidence on AI coding (where measured productivity and measured understanding diverge), and then through five niches forming around AI: comprehension debt in AI-written code, evals, go-to-market tooling, AI-native finance, and crypto $\times$ AI. In each one, the companies with durable traction sell a reduction in verification cost, and the ones that sold raw generation are already showing the strain. I close with what would prove me wrong and four predictions I expect to be graded on by the end of 2027.
+\end{abstract}
+
+\section{The cheap part and the expensive part}
+
+In 2011 Marc Andreessen wrote that software was eating the world \citep{andreessen2011software}. His evidence was Amazon beating Borders: a company whose core asset was a software engine for selling things beat a company whose core asset was stores. The essay was right, and its logic was simple. Software made one expensive thing, distribution, cheap, and the value moved to whoever owned the new cheap thing at scale.
+
+Generative AI is making a different thing cheap: the first draft of almost any piece of knowledge work. Sequoia's 2022 essay that named the category was explicit about the ambition, arguing that billions of knowledge workers could become at least 10\% more productive \citep{huang2022generative}. Four years later the cost side has outrun even that optimism. A query that performed at GPT-3.5's level cost \$20 per million tokens in November 2022 and \$0.07 by October 2024, a drop of more than 280 times \citep{hai2025index}.
+
+So far the story matches Andreessen's. But there is a difference that I think most of the market is still mispricing. Distribution, once it was cheap, did not need to be checked. A book that Amazon shipped either arrived or it did not. A first draft is different. An AI-written function, a cold email, a variance commentary or an agent's purchase order is only worth something if it is right, and the cost of finding out whether it is right does not fall at the same speed as the cost of producing it. In many cases it rises, because there is more output to check and less human context about how it was made.
+
+My thesis is one sentence. \textbf{As the cost of generation goes toward zero, value migrates to whoever makes verification cheap.} Verification here means three things: correctness (is the work right?), provenance (who or what made it, and under whose authority?), and accountability (who pays when it is wrong?). The rest of this essay is the evidence for that claim, a tour of the niches where it is already visible, and the places where I could be wrong.
+
+\section{Where the curves point}
+
+\subsection{Capability: longer tasks, not just smarter answers}
+
+The most useful single measure of agent progress is METR's ``time horizon'': the length of task, measured by how long a skilled human takes, that a model completes with 50\% reliability. Across 170 tasks, the horizon grew exponentially from 2019 to 2025 with a doubling time of about seven months \citep{kwa2025horizon}. METR's 2026 update put the post-2023 doubling time closer to 131 days, roughly 4.3 months \citep{metr2026th11}. The metric has fair critics. It depends on which tasks and which humans you measure. But even its critics do not argue the line is flat.
+
+A seven-month doubling compounds into something that changes the shape of work. A model that reliably handles an hour-long task today handles a day-long task in roughly two to three years on that trend. The unit of AI output stops being an answer and becomes a finished piece of work: a pull request, a reconciled ledger, a sales sequence, a trade. Finished work is exactly the thing that has to be checked before anyone relies on it.
+
+\subsection{Cost: falling fast, unevenly, and expanding demand}
+
+Epoch AI finds that the price of reaching a fixed level of performance falls between 9 and 900 times per year depending on the benchmark \citep{epoch2025price}. Their later aggregate estimate is gentler, about 13 times per year, slowing to about 4.7 times a year once a model is two years past the frontier \citep{epoch2026plunging}. Independent work that separates hardware and competition effects still finds algorithmic efficiency alone improving about threefold per year \citep{gundlach2025price}. Whichever number you pick, it is the fastest sustained price decline of any input most businesses buy.
+
+Falling prices have not meant falling spend. When DeepSeek's cheap model knocked roughly 13\% off Nvidia in premarket trading in January 2025, Satya Nadella's response was to invoke Jevons: as AI gets cheaper, use will skyrocket \citep{fortune2025nadella}. That has mostly happened. The open question is the one David Cahn put as ``AI's \$600B question'': whether end-customer revenue grows fast enough to pay for the infrastructure being built \citep{cahn2024600b}. My answer is that the revenue will show up where buyers can trust the output enough to stop paying a human to redo it. That is a verification question dressed as a capex question.
+
+\subsection{Coding tools: the first market to hit the wall}
+
+Software is the first domain where AI generation became cheap enough, and good enough, to be used at scale. Andrej Karpathy named the mood in February 2025 when he described ``vibe coding'' \citep{karpathy2025vibe}. The market followed. Cursor reportedly passed \$2 billion in annualized revenue in March 2026, doubling its run-rate in about three months \citep{techcrunch2026cursor}.
+
+Coding is also the first domain where we have careful evidence about what cheap generation does to the humans around it, and the evidence is uncomfortable. In METR's randomized trial, sixteen experienced open-source developers worked on 246 real tasks in repositories they knew well. With AI tools allowed they were 19\% \emph{slower}. They had predicted a 24\% speedup, and afterward they still believed they had been sped up by 20\% \citep{becker2025rct}. The authors are careful to say this does not generalize to all developers. What it does show is that the people doing the work could not tell, from the inside, whether the tool was helping. That is a measurement failure, and measurement is a form of verification.
+
+Anthropic's own randomized trial in January 2026 looked at understanding rather than speed. Fifty-two mostly junior engineers learned an unfamiliar Python library. The group with AI help scored 50\% on a comprehension quiz against 67\% for the group that coded by hand, with the widest gap on debugging questions. The speed advantage was not statistically significant \citep{anthropic2026skills}. GitClear's analysis of 211 million changed lines points the same direction at the codebase level. Duplicated blocks of five or more lines rose about eightfold during 2024, and the share of ``moved'' (refactored) lines fell from 24.1\% in 2020 to 9.5\% in 2024 \citep{gitclear2025}. GitClear sells code analytics, so read that with some salt, but the direction matches the controlled studies.
+
+Put these together and you get the pattern this essay is about. Generation got cheaper. Output went up. Understanding of that output went down, and the people involved were poor judges of the trade. The bill for that gap has a name now.
+
+\section{Comprehension debt is the first verification market}
+
+Engineers call it \emph{comprehension debt}: the growing gap between how much code exists in a system and how much of it any person actually understands \citep{osmani2025debt}. It is worse than ordinary technical debt in one specific way. Technical debt shows up as slow builds and tangled modules. Comprehension debt looks healthy. Velocity, pull-request counts and test coverage can all improve while understanding erodes underneath them \citep{oreilly2025debt}. One Hacker News commenter put it bluntly: offshoring understanding is a trend many companies will pay for in comprehension debt \citep{hn2026offshoring}.
+
+I spent a week in November 2026 trying to measure demand for fixes. I logged 54 public signals from Hacker News, TikTok, GitHub, Product Hunt and blogs \citep{reddy2026viva}. The largest cluster, 17 of 54, was people who could not explain or defend code an AI had written for them. Another 7 were hiring managers and recruiters saying they no longer trusted AI-built portfolios. The closest open-source tool, a Socratic Claude Code skill called rederive, had about 1,900 GitHub stars despite producing nothing you could share. My own count is biased, because once the theme looked strong I searched for it more. The engagement numbers are fairer, and they still pointed the same way.
+
+What struck me is the shape of the demand. Nobody was asking for more code. They were asking for a way to prove, to themselves or to someone else, that they understood the code they had. That is a verification product. I built one, Viva, which reads a repository, asks eight questions about its real design decisions, grades each answer against the code with file and line citations, and produces a report a hiring manager can read \citep{reddy2026viva}. The interesting design problem was not getting a model to ask good questions. It was making the grading trustworthy: forcing every expected answer to cite real files, discarding citations to files the model was never shown, and printing integrity signals such as time per answer and paste events on the report rather than hiding them in a score. Every one of those choices is about lowering the cost of trusting the output.
+
+I expect comprehension debt to become a budget line inside engineering organizations, the way security did after the first wave of breaches. The tools will look less like tutors and more like auditors: systems that can say, for a given change, who understands it and how we know.
+
+\section{The niches, read through one lens}
+
+The verification thesis is only useful if it predicts something. Here is how it reads across five niches forming around AI, including two that get more hype than analysis, go-to-market and crypto $\times$ AI. Table~\ref{tab:niches} is the summary. The prose is the argument.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.2cm}}
+\toprule
+\textbf{Niche} & \textbf{What AI makes cheap} & \textbf{What still has to be verified} & \textbf{Evidence of strain or traction} \\
+\midrule
+AI-written code & Writing functions, tests, whole apps & Does anyone understand it? Is it correct and safe to change? & 19\% slowdown; 50\% vs 67\% quiz; 8$\times$ duplication \\
+Evals & Model outputs at any volume & Is this output good for \emph{this} task and user? & Evals become core practice and a paid skill \\
+Go-to-market & Prospect lists, emails, sequences & Is this lead real, the data accurate, the message welcome? & AI SDR churn disputes vs.\ Clay at \$7.1B \\
+AI-native finance & Journal entries, forecasts, commentary & Do the numbers tie? Would an auditor sign? & Rillet, Campfire raise \$100M+ each \\
+Crypto $\times$ AI & Agents that transact and speculate & Who is this agent, who authorized it, can it pay? & x402, ``Know Your Agent''; much early vaporware \\
+\bottomrule
+\end{tabularx}
+\caption{Five AI niches, each split into the part AI commoditizes and the part that stays scarce.}
+\label{tab:niches}
+\end{table}
+
+\subsection{Evals: the unit test became the product}
+
+Hamel Husain's 2024 essay ``Your AI Product Needs Evals'' made an argument that sounded like engineering hygiene: teams that build domain-specific evaluations, starting with simple assertions and moving up to human and model judges, improve their products, and teams that do not stall \citep{husain2024evals}. Two years later it reads like a market map. Evals sit at the exact point where generation meets verification. A model can produce ten thousand answers in a minute. Knowing which of them are good for a specific customer, in a specific domain, with a specific definition of ``good'' is the part that does not scale for free.
+
+The tell is where the money and talent went. Evaluation went from a research afterthought to a job title, a paid course and a vendor category in about eighteen months. The strongest version of this niche is not generic benchmarking. It is evaluation tied to a business outcome that someone is willing to sign for: did the claim get paid, did the code pass review, did the forecast land inside its interval. My bet is that vertical eval data, the labeled record of what ``correct'' means in one industry, becomes one of the few defensible assets an application company owns.
+
+\subsection{Go-to-market: generation without verification churns}
+
+Sales tooling is the clearest natural experiment in this essay. AI made outbound generation almost free. You can now produce a researched, personalized email for every account in a market. The first wave of companies sold exactly that, and called the product an AI SDR, a digital worker that replaces a human sales development rep.
+
+The results were mixed in a way that is easy to misread. In March 2025, TechCrunch reported that 11x, backed by a16z and Benchmark, had listed customers it did not have, and that former employees described churn of 70 to 80\%. The company disputed the churn figure \citep{techcrunch2025elevenx}. I do not want to lean on one company's disputed numbers. The structural point holds regardless. When every vendor can send a thousand personalized emails, the email is worth less, buyers' inboxes become filters, and a product whose output is ``more messages'' sells into a market that is actively devaluing messages.
+
+Compare Clay, which positioned itself less as a writer of emails and more as the data and orchestration layer underneath them: enriching, cross-checking and routing account data across many sources so that a human or an agent acts on accurate information. Clay raised at \$3.1 billion in August 2025 \citep{clay2025seriesc} and at \$7.1 billion in its next round \citep{clay2026seriesd}, with outside estimates of about \$150 million in annual revenue by May 2026 \citep{sacra2026clay}. Those revenue figures are estimates, not reported numbers. Still, the contrast is the thesis in miniature. The part of GTM that compounds is the part that tells you which signal is real. The part that commoditizes is the part that turns a signal into words.
+
+\subsection{AI-native finance: the numbers have to tie}
+
+Finance is my favorite example because verification is already its native culture. A forecast that does not reconcile to actuals is a bad forecast. A close that does not tie is not a close. Accountants and FP\&A analysts have always spent most of their time checking rather than producing, and auditors exist to check the checkers.
+
+That makes finance a hostile environment for generation-only AI and a friendly one for verification-first AI. The investors seem to agree. Rillet, an AI-native general ledger, raised a \$25 million Series A led by Sequoia in May 2025 \citep{techcrunch2025rillet} and a \$70 million Series B co-led by a16z and ICONIQ three months later \citep{builtin2025rillet}. Campfire, a Y Combinator company building AI-driven ERP, raised a \$65 million Series B in October 2025 and more than \$100 million in total \citep{builtin2025campfire}. Note what they are building. Not a chatbot that writes variance commentary on top of a legacy system, but a new system of record, where the ledger itself is structured so that every AI-proposed entry can be traced, reconciled and reversed.
+
+I built a small version of this problem myself: a driver-based FP\&A model with Monte Carlo scenarios, budget-versus-actual variance and an auto-written board memo. The memo was the easy part. The hard part was making sure every sentence in it was traceable to a cell, because a CFO will forgive a dull memo and never forgive a wrong number. Finance AI that wins will make the audit trail the product. That is also where I expect the biggest niche inside it: continuous reconciliation, where an agent's work is checked against bank feeds, contracts and prior periods as it happens rather than at month-end.
+
+\subsection{Crypto $\times$ AI: honest about the hype, serious about the plumbing}
+
+The user-facing version of crypto $\times$ AI has mostly disappointed. Saneel Sreeni, who was on the founding team at Ritual, a company building infrastructure for autonomous AI, wrote in July 2025 that most of the 2024 wave was vaporware, AI bolted onto existing crypto product patterns, and asked instead what could \emph{only} exist by combining the two \citep{sreeni2025genesis1}. I agree with the diagnosis, and NFTs are the cleanest example. As collectibles they priced scarcity, but AI makes images and media effectively infinite, which pushes the value of an arbitrary token toward zero. Sreeni's later argument points the same way from another angle: when intelligence gets cheap, the rare thing is durable cultural meaning, and you cannot mint that \citep{sreeni2026permanence}.
+
+The plumbing is a different story, and it fits the verification thesis almost too neatly. Agents that act in the world need to answer three questions that no web standard answered well: who is this agent, who authorized it, and how does it pay. Coinbase's x402, launched in May 2025 with partners including AWS, Circle and Anthropic, revives the long-dormant HTTP 402 ``Payment Required'' status code so that an agent can pay per request in stablecoins without a human-issued API key or credit card \citep{coinbase2025x402}. a16z's ``Know Your Agent'' thesis argues the bottleneck is shifting from intelligence to identity, and calls for signed credentials linking each agent to its principal, permissions and reputation \citep{a16z2025kya}. A later a16z crypto piece lists identity, payments, governance, verification cost and user oversight as the gaps blockchains can fill \citep{catalini2026agents}.
+
+Every item on that list is provenance or accountability. That is where I would look in crypto $\times$ AI: not tokens about AI, but rails that make an agent's identity and spending verifiable by a counterparty who has never met its owner. Sreeni's second essay on AI-driven speculation, with AI as market maker, player and interface, is the more speculative half \citep{sreeni2025genesis2}. It may produce the bigger consumer products. The infrastructure half is the one I would bet on surviving a down market.
+
+\subsection{Vertical agents: outcome pricing needs verified outcomes}
+
+The most influential investor framing of the last two years is that agents sell labor, not software. Y Combinator's partners argued that vertical AI agents could be ten times bigger than SaaS, because they compete for salary budgets rather than software budgets \citep{yc2024vertical}. Foundation Capital put a number on it: \$4.6 trillion, split roughly evenly between outsourced services and in-house salaries \citep{foundation2024saas}.
+
+I think the framing is right and the pricing implication is under-discussed. If you sell work instead of seats, you eventually charge per outcome: per resolved ticket, per closed books, per approved claim. Outcome pricing only works if both sides agree the outcome happened and was done correctly. So the vertical agents that win will be the ones that ship their own verification: logs a customer can audit, evals tied to the customer's definition of success, and an explicit answer to who absorbs the cost of an error. Foundation Capital's own caveat, that AI services carry usage-linked costs unlike classic software margins, makes this sharper \citep{foundation2024saas}. A business with real marginal cost cannot afford to redo work for free.
+
+\section{What would make me wrong}
+
+A thesis worth writing down is one that can fail. Here are the three ways this one could.
+
+\textbf{Models learn to verify themselves.} If the same price curve that made generation cheap makes verification cheap, by letting models check their own work reliably, the gap I am describing closes and verification becomes a feature rather than a market. This is the strongest objection. My answer is that self-verification fails exactly where it matters most: when the model shares the blind spot that caused the error, and when the question is not ``is this correct'' but ``who is accountable.'' A model can check a proof. It cannot sign an audit opinion or carry liability. Still, if by 2028 the leading labs ship self-verification good enough that enterprises drop independent checks, I will have been wrong about the size of this market.
+
+\textbf{The capex cycle breaks first.} If Cahn's \$600 billion gap does not close and infrastructure spending contracts sharply \citep{cahn2024600b}, the price curves could flatten and the whole discussion slows down. I think this changes the timing, not the direction. Cheaper generation already deployed does not get more expensive again.
+
+\textbf{The time horizon stalls.} METR's trend is an empirical regularity, not a law \citep{kwa2025horizon}. If agents plateau at tasks of a few hours, much of the agent economy, and the identity and payments infrastructure built for it, arrives later than its backers expect. Verification of code and documents still matters in that world. Verification of autonomous transactions matters less.
+
+\section{Four predictions for the end of 2027}
+
+I would rather be specifically wrong than vaguely right, so here are four calls I expect to be graded on.
+
+\begin{enumerate}
+\item \textbf{Comprehension becomes a hiring artifact.} At least one well-known technology company will publicly add a ``defend your AI-written code'' stage to its engineering interviews, replacing or supplementing take-home assignments.
+\item \textbf{An AI-native ledger wins a public-company customer.} At least one of the AI-native ERP companies will announce a publicly listed customer running its close on the new system, because auditability, not speed, is what finally moves finance buyers.
+\item \textbf{Agent identity ships as a standard, not a startup.} A major payments or cloud provider will make signed agent credentials, of the ``Know Your Agent'' kind, a default part of its agent payments product.
+\item \textbf{GTM consolidates around data, not drafting.} The best-funded remaining AI sales companies will describe themselves as data, signal or orchestration platforms. Fewer will lead with ``replace your SDRs.''
+\end{enumerate}
+
+\section{Conclusion}
+
+Every technology wave makes one thing cheap and something adjacent expensive. Software made distribution cheap and attention expensive. AI is making generation cheap, and the adjacent thing is trust: whether the work is right, where it came from, and who answers for it.
+
+The temptation for a new founder, and I feel it too, is to build another generator, because the demos are spectacular and the price of producing them keeps falling. The evidence in this essay says that is the crowded side of the trade. The developers who felt faster but were slower, the engineers who shipped working code they could not explain, the sales tools whose output buyers learned to ignore, the finance teams who will not trust a number that does not tie: they are all describing the same shortage.
+
+The generation layer will be enormous and mostly owned by a few labs. The verification layer will be fragmented, domain-specific and full of room. That is where I want to build.
+
+\vspace{1em}
+\noindent\rule{\linewidth}{0.4pt}
+\small\noindent
+\textit{About the author.} Sanya Reddy is a student building at the intersection of AI tools and finance. Projects include Viva, an AI oral exam that grades whether you understand AI-written code (\href{https://github.com/sanyare/viva}{github.com/sanyare/viva}); an FP\&A forecasting model; and a Claude-powered personal knowledge base. A full log of the sources behind this essay, with dates and reliability notes, accompanies it.
+
+\begingroup\raggedright
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\endgroup
+
+\end{document}
